@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .grid { display: flex; gap: 15px; flex-wrap: wrap; }
+    .card { border: 1px solid #ccc; padding: 10px; width: 200px; }
+    .card img { width: 100%; height: 120px; object-fit: contain; }
+  </style>
+</head>
+<body>
+    
+  <h1>My Shop - Pure JS</h1>
+  <input id="search" placeholder="Search products..." oninput="renderProducts()" />
+<select id="category" onchange="renderProducts()">
+  <option value="all">All Categories</option>
+  <option value="men's clothing">Men's Clothing</option>
+  <option value="women's clothing">Women's Clothing</option>
+  <option value="jewelry">Jewelry</option>
+  <option value="electronics">Electronics</option>
+</select>
+
+<select id="sort" onchange="renderProducts()">
+  <option value="default">Sort: Default</option>
+  <option value="low-high">Price: Low to High</option>
+  <option value="high-low">Price: High to Low</option>
+</select>
+<button onclick="clearFilters()">Clear All Filters ❌</button>
+<p id="count"></p>
+  <h2>🛒 Cart (<span id="cartCount">0</span>) - Total: ₹ <span id="cartTotal">0</span></h2>
+  <button onclick="clearCart()">Clear Cart</button>
+
+  <h3>Products</h3>
+  <div id="products" class="grid"></div>
+
+  <h3>Your Cart</h3>
+  <div id="cartItems"></div>
+
+  <div id="cart"></div>
+  <button onclick="Checkout()" style="padding: 10px; background:green; color:white; margin-top:10px;">checkout</button>
+  <div id="checkout-message"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
